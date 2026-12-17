@@ -1579,14 +1579,35 @@ html.menu-open .drawer-scrim {
     grid-template-columns: 1fr;
     gap: 40px;
   }
-  .faq__inner,
   .footer__cols {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     row-gap: 40px;
   }
+  /* the questions need the full width once the screen can't hold two
+     roomy columns: the heading sits above the list */
+  .faq__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+  }
+  .faq__head p {
+    max-width: 480px;
+  }
 }
 
 @media (max-width: 760px) {
+  .faq__inner {
+    gap: 32px;
+  }
+  .faq__item button {
+    gap: 16px;
+    padding: 20px 0;
+    font: 500 17px/26px var(--font-poppins);
+  }
+  .faq__a p {
+    padding-bottom: 20px;
+    font-size: 15px;
+    line-height: 23px;
+  }
   .drawer__inner {
     padding-top: calc(60px + env(safe-area-inset-top, 0px) + 28px);
     padding-bottom: 40px;
