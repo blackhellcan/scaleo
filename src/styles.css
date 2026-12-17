@@ -1,0 +1,1748 @@
+/* Scaleo Digital tokens (from the Scaleo design system) */
+:root {
+  --white: #ffffff;
+  --surface-subtle: #f8f8f8;
+  --surface-card: #f4f4f4;
+  --line: #e8e8e8;
+  --ink: #191919;
+  --ink-strong: #171717;
+  --black: #000000;
+  --grey-700: #5b5b5b;
+  --grey-600: #6b6b6b;
+  --grey-500: #878787;
+  --grey-400: #8a8a8a;
+  --green: #00d600;
+  --green-text: #007a00;
+  --green-mark: #00a300;
+  /* the green ground of the "Three stages" screen and the closing CTA: brand
+     green, so the page has one green (the logo's lime stays in the logo) */
+  --lime: #00d600;
+  /* the one vertical rhythm for every ordinary (unpinned) section */
+  --section-y: clamp(104px, 11vw, 160px);
+  /* type: one section-heading size, two trackings, one intro and one label style */
+  --track-display: -0.05em; /* display lines and section headings */
+  --track-head: -0.03em; /* smaller headings and sub-heads */
+  --font-section: 800 clamp(44px, 5vw, 80px) / 0.96 var(--font-jakarta);
+  --font-intro: 400 18px/28px var(--font-poppins);
+  --font-label: 500 14px/20px var(--font-jakarta);
+  --surface-dark: #191e21;
+  --on-dark-60: rgba(255, 255, 255, 0.6);
+  --on-dark-25: rgba(255, 255, 255, 0.25);
+  --font-poppins: 'Poppins', sans-serif;
+  --font-jakarta: 'Plus Jakarta Sans', sans-serif;
+  --pad: clamp(20px, 7.08vw, 102px);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --arrow: var(--green-mark);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  background: var(--white);
+}
+/* touch: no double-tap wait, no label selection on long-press */
+a,
+button,
+summary,
+[role='button'] {
+  touch-action: manipulation;
+}
+button,
+summary,
+.btn,
+[role='button'] {
+  user-select: none;
+  -webkit-user-select: none;
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+html.is-locked,
+html.menu-open {
+  overflow: hidden;
+}
+/* keep the scrollbar's space reserved even while scrolling is locked, so
+   opening the menu never widens the page and nudges the header */
+html {
+  scrollbar-gutter: stable;
+}
+body {
+  margin: 0;
+  font: 400 16px/1.2 var(--font-poppins);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure,
+blockquote {
+  margin: 0;
+  padding: 0;
+}
+ul,
+ol {
+  list-style: none;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+address {
+  font-style: normal;
+}
+
+::selection {
+  background: var(--green);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+[data-theme='dark'] :focus-visible,
+.footer :focus-visible {
+  outline-color: var(--white);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 200;
+  padding: 12px 20px;
+  border-radius: 500px;
+  background: var(--ink);
+  color: var(--white);
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: none;
+}
+
+.container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding-inline: var(--pad);
+}
+.sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+.line {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+}
+.line > span {
+  display: inline-block;
+}
+
+/* ---------- field ---------- */
+.field {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  display: block;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease-out;
+}
+.field.is-ready {
+  opacity: 1;
+}
+main,
+.footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- buttons and links ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 30px;
+  border-radius: 500px;
+  font: 500 15px/18px var(--font-poppins);
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  transition: background-color 0.3s, color 0.3s, transform 0.4s var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+  transform: translateY(-2px);
+}
+}
+.btn:active {
+  transform: translateY(0) scale(0.98);
+}
+.btn--sm {
+  padding: 12px 24px;
+}
+.btn--green {
+  background: var(--green);
+  color: var(--ink);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn--green:hover {
+  background: #00bd00;
+}
+}
+.btn--ink {
+  background: var(--surface-dark);
+  color: var(--white);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn--ink:hover {
+  background: var(--black);
+}
+}
+.arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 500 14px/19.6px var(--font-poppins);
+  letter-spacing: 0.2px;
+  /* text-only secondary links: no line at rest; one draws in on hover */
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: transparent;
+  text-underline-offset: 5px;
+  transition: text-decoration-color 0.3s;
+}
+/* the text is 20px tall; an invisible hit area brings the tap target to
+   44px tall without changing the look or the layout */
+.arrow-link {
+  position: relative;
+}
+.arrow-link::before {
+  content: '';
+  position: absolute;
+  inset: -13px -8px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .arrow-link:hover {
+    text-decoration-color: currentColor;
+  }
+}
+.arrow-circle {
+  color: var(--arrow);
+  transition: transform 0.5s var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .arrow-link:hover .arrow-circle {
+  transform: rotate(45deg);
+}
+}
+[data-theme='dark'],
+.footer {
+  --arrow: var(--green);
+}
+
+/* ---------- splash ---------- */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: var(--white);
+}
+.splash__logo {
+  /* full-screen vector stage; Splash.jsx fits the viewBox so the wordmark
+     sits centred at ~200px wide, then zooms the viewBox, never the pixels */
+  position: fixed;
+  inset: 0;
+  z-index: 92;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+/* colour wash that blends a section into the next one (lib/motion.js) */
+.handoff {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- header ---------- */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  padding-top: env(safe-area-inset-top, 0px);
+  transition: transform 0.7s var(--ease-out), background-color 0.4s, color 0.4s, opacity 0.6s;
+}
+/* during the splash the whole header waits just above the screen; when the
+   scroll lock releases it slides down on the transition above */
+html.is-locked:not(.menu-open) .header {
+  transform: translateY(-100%);
+}
+.header.is-hidden {
+  transform: translateY(-110%);
+}
+/* no bar behind the header: the logo and Menu sit straight on the page.
+   The dark layer below (::after) appears only while the menu is open. */
+/* while the menu is open the bar takes the drawer's colour (a layer over the
+   glass), so drawer content scrolling under it stays clear of the logo and
+   Close; on close that layer fades out with the drawer */
+.header::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--surface-dark);
+  opacity: 0;
+  transition: opacity var(--close-t) ease-out var(--close-delay);
+}
+.header.is-drawer::after {
+  opacity: 1;
+  transition: opacity 0.2s var(--open-delay);
+}
+html.menu-open .header__logo img,
+html.menu-open .menu-btn {
+  transition-delay: var(--open-delay);
+}
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* equal space above and below the menu, so it sits centred in the glass */
+  padding-top: 12px;
+  padding-bottom: 12px;
+  transition: padding 0.5s var(--ease-out);
+}
+.header.is-solid .header__inner {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+.header__logo {
+  position: relative;
+  display: block;
+  width: 121px;
+  height: 30px;
+}
+.header__logo img {
+  position: absolute;
+  inset: 0;
+  width: 121px;
+  height: 30px;
+  transition: opacity var(--close-t) ease-out;
+}
+.logo-dark,
+.logo-lime,
+.header--dark .logo-light,
+.header--lime .logo-light {
+  opacity: 0;
+}
+.header--dark .logo-dark {
+  opacity: 1;
+}
+/* on the lime screen the green corner arrow would vanish, so it turns white */
+.header--lime .logo-lime {
+  opacity: 1;
+}
+.header--dark .btn--ink {
+  background: var(--green);
+  color: var(--ink);
+}
+
+/* "Menu" + hamburger: two lines of unequal length that even out on hover and
+   cross into an X when open; the word swaps to "Close" */
+.menu-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 4px 0 12px;
+  margin-right: -4px;
+  color: var(--black);
+  font: 500 14px/1 var(--font-jakarta);
+  letter-spacing: 0.2px;
+  transition: color var(--close-t) ease-out;
+}
+.header--dark .menu-btn {
+  color: var(--white);
+}
+.menu-btn__label {
+  position: relative;
+  display: inline-grid;
+  overflow: hidden;
+  height: 1em;
+}
+.menu-btn__word {
+  grid-area: 1 / 1;
+  text-align: right;
+  transition: transform 0.6s var(--ease-out), opacity 0.4s;
+}
+.menu-btn__word:last-child {
+  transform: translateY(100%);
+  opacity: 0;
+}
+.is-open .menu-btn__word:first-child {
+  transform: translateY(-100%);
+  opacity: 0;
+}
+.is-open .menu-btn__word:last-child {
+  transform: none;
+  opacity: 1;
+}
+.menu-btn__icon {
+  position: relative;
+  width: 26px;
+  height: 12px;
+}
+.menu-btn__icon i {
+  position: absolute;
+  right: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform 0.6s var(--ease-out), width 0.5s var(--ease-out), top 0.6s var(--ease-out);
+}
+.menu-btn__icon i:first-child {
+  top: 1px;
+  width: 26px;
+}
+.menu-btn__icon i:last-child {
+  top: 9px;
+  width: 16px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .menu-btn:hover .menu-btn__icon i:last-child {
+    width: 26px;
+  }
+}
+.is-open .menu-btn__icon i {
+  top: 5px;
+  width: 22px;
+}
+.is-open .menu-btn__icon i:first-child {
+  transform: rotate(45deg);
+}
+.is-open .menu-btn__icon i:last-child {
+  transform: rotate(-45deg);
+}
+.is-drawer .header__logo .logo-dark {
+  opacity: 1;
+}
+.is-drawer .header__logo .logo-light {
+  opacity: 0;
+}
+
+/* while closing, the header's colour change waits for the push-back too */
+html.menu-closing .header__logo img,
+html.menu-closing .menu-btn {
+  transition-delay: var(--close-delay);
+}
+
+/* ---------- push-down menu ---------- */
+/* the drawer waits under the top of the page; opening it slides the whole
+   site (field, main, footer) down by the drawer's height to uncover it */
+:root {
+  /* steep at the start so the page moves the instant Menu is pressed, with a
+     long soft settle (the iOS sheet curve) */
+  --drawer-ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --drawer-t: 0.7s;
+  /* closing gets its own curve: it gathers speed and then eases into place,
+     so the page is drawn back up evenly instead of snapping and crawling */
+  --close-ease: cubic-bezier(0.65, 0, 0.35, 1);
+  --close-t: 0.6s;
+  /* closing order: the dim over the page lifts first, then the push-back */
+  --scrim-out: 0.2s;
+  --close-delay: 0.18s;
+  /* opening order: the blurred dim lands first, then the push-down */
+  --scrim-in: 0.22s;
+  --open-delay: 0.2s;
+}
+/* rules without .menu-open describe the trip back (closing); rules with it,
+   the trip down (opening) */
+.field,
+#main,
+.footer {
+  transition: transform var(--close-t) var(--close-ease) var(--close-delay);
+}
+html.menu-open .field,
+html.menu-open #main,
+html.menu-open .footer {
+  transform: translateY(var(--drawer-h, 0px));
+  transition: transform var(--drawer-t) var(--drawer-ease) var(--open-delay);
+}
+/* get the page onto its own layer as soon as the pointer reaches Menu, so the
+   first frame of the push is not spent preparing it */
+html:has(.menu-btn:hover) :is(.field, #main, .footer),
+html:has(.menu-btn:focus-visible) :is(.field, #main, .footer),
+html.menu-open :is(.field, #main, .footer) {
+  will-change: transform;
+}
+.drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  max-height: 100vh;
+  max-height: 100svh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--surface-dark);
+  color: var(--white);
+  /* the drawer travels with the page: it comes down from above the screen by
+     exactly the distance the page is pushed, on the same curve, so its bottom
+     edge is what pushes the site down, and on close pulls it back up */
+  transform: translateY(-100%);
+  opacity: 0;
+  visibility: hidden;
+  /* on close it rises and fades from 100% to 0 together, so the dark panel
+     dissolves into the page instead of handing over abruptly */
+  transition: transform var(--close-t) var(--close-ease) var(--close-delay),
+    opacity var(--close-t) ease-out var(--close-delay),
+    visibility 0s linear calc(var(--close-t) + var(--close-delay));
+}
+html.menu-open .drawer {
+  transform: none;
+  opacity: 1;
+  visibility: visible;
+  transition: transform var(--drawer-t) var(--drawer-ease) var(--open-delay), opacity 0s, visibility 0s;
+}
+.drawer__inner {
+  display: grid;
+  grid-template-columns: minmax(220px, 4fr) 8fr;
+  gap: 48px;
+  padding-top: calc(66px + env(safe-area-inset-top, 0px) + 48px);
+  padding-bottom: 64px;
+}
+.drawer__nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+.drawer__nav a {
+  font: 500 clamp(30px, 3.1vw, 44px) / 1.2 var(--font-poppins);
+  letter-spacing: -0.02em;
+  color: var(--on-dark-60);
+  transition: color 0.3s;
+}
+.drawer__nav a.is-active {
+  color: var(--white);
+}
+@media (hover: hover) and (pointer: fine) {
+  .drawer__group a:hover {
+    color: var(--lime);
+  }
+}
+.drawer__panels {
+  display: grid;
+  padding-top: 12px;
+}
+/* panels share one cell, so the drawer keeps the height of the tallest */
+.drawer__panel {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity 0.25s, transform 0.25s, visibility 0s linear 0.25s;
+}
+.drawer__panel[data-on] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.35s var(--ease-out) 0.05s, transform 0.45s var(--ease-out) 0.05s, visibility 0s;
+}
+.drawer__panel--services {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+}
+.drawer__cases {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 560px;
+}
+.drawer__case {
+  display: grid;
+  gap: 6px;
+}
+.drawer__case-media {
+  display: block;
+  aspect-ratio: 16 / 10;
+  margin-bottom: 8px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #262b2e;
+}
+.drawer__case-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .drawer__case:hover img {
+    transform: scale(1.04);
+  }
+  .drawer__more:hover {
+    color: var(--lime);
+  }
+}
+.drawer__case .drawer__list-meta {
+  text-align: left;
+}
+.drawer__about {
+  max-width: 34em;
+  margin: 0;
+  font: 400 clamp(18px, 1.5vw, 22px) / 1.5 var(--font-poppins);
+  color: var(--white);
+}
+.drawer__cta {
+  margin-top: 28px;
+}
+.drawer__more {
+  display: inline-block;
+  margin-top: 24px;
+  font: 500 15px/1.4 var(--font-poppins);
+  text-decoration: underline;
+  text-decoration-color: var(--on-dark-25);
+  text-underline-offset: 5px;
+  transition: color 0.3s;
+}
+.drawer__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--on-dark-25);
+}
+.drawer__list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--on-dark-25);
+}
+.drawer__list-title {
+  font: 500 18px/1.3 var(--font-poppins);
+}
+.drawer__list-meta {
+  font: 400 14px/1.3 var(--font-poppins);
+  color: var(--on-dark-60);
+  text-align: right;
+}
+.drawer__stage {
+  margin: 0 0 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--on-dark-25);
+  font: 700 16px/1.2 var(--font-jakarta);
+  color: var(--lime);
+}
+.drawer__group ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+.drawer__group a {
+  font: 400 15px/1.4 var(--font-poppins);
+  color: var(--white);
+  transition: color 0.3s;
+}
+/* the links arrive just behind the page: a short rise and fade, each a
+   step later; on close they leave together, at once */
+.drawer__nav a,
+.drawer__group {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0s calc(var(--close-t) + var(--close-delay)),
+    transform 0s calc(var(--close-t) + var(--close-delay)), color 0.3s;
+}
+html.menu-open .drawer__nav a,
+html.menu-open .drawer__group {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.64s var(--ease-out), transform 0.64s var(--ease-out), color 0.3s;
+  transition-delay: calc(var(--open-delay) + 0.12s + var(--i) * 0.05s),
+    calc(var(--open-delay) + 0.12s + var(--i) * 0.05s), 0s;
+}
+html.menu-open .drawer__group {
+  transition-delay: calc(var(--open-delay) + 0.2s + var(--i) * 0.06s),
+    calc(var(--open-delay) + 0.2s + var(--i) * 0.06s), 0s;
+}
+/* the pushed-down page dims a little and closes the menu when tapped */
+.drawer-scrim {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: 0;
+  /* under the drawer (40) and header (50): it lands over the page first,
+     then the drawer slides in on top of it */
+  z-index: 35;
+  border: 0;
+  padding: 0;
+  background: rgba(20, 20, 20, 0.32);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--scrim-out) ease-out;
+}
+html.menu-open .drawer-scrim {
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity var(--scrim-in) ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .field,
+  #main,
+  .footer,
+  .drawer-scrim,
+  .drawer__nav a,
+  .drawer__group {
+    transition-duration: 0.01s !important;
+    transition-delay: 0s !important;
+  }
+}
+
+/* ---------- hero ---------- */
+.hero {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 640px;
+  /* clip only the sides (the B and H bleed off them); top and bottom stay
+     open so the near-still scroll exit fades out without the hero's lower
+     edge cutting the text */
+  overflow-x: clip;
+  overflow-y: visible;
+  /* the headline and its buttons sit in the vertical centre of the screen */
+  display: flex;
+  align-items: center;
+}
+.hero__content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+.hero__title {
+  /* set as its two written lines: each line holds together and the box
+     follows the text, so "Beyond that." is never split off or stranded */
+  font: 800 clamp(30px, 3vw, 46px) / 1.06 var(--font-jakarta);
+  letter-spacing: var(--track-head);
+  color: var(--black);
+  text-wrap: balance;
+}
+.hero__title .line {
+  display: block;
+  white-space: nowrap;
+}
+/* the one plain line that says what Scaleo does and who it is for: quieter
+   than the headline in size, weight and tone, read straight after it */
+.hero__lede {
+  margin-top: 16px;
+  max-width: 36ch;
+  font: var(--font-intro);
+  color: var(--grey-700);
+  text-wrap: balance;
+}
+.hero__actions {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  margin-top: 32px;
+}
+.hero__display {
+  position: absolute;
+  /* size, left and bottom are fitted in Hero.jsx: the line bleeds 20% of
+     the B and H off the sides and sits on the hero's bottom edge */
+  left: 0;
+  bottom: 0;
+  z-index: 1;
+  margin: 0;
+  white-space: nowrap;
+  font: 800 10.4vw/0.92 var(--font-jakarta);
+  letter-spacing: -0.02em;
+  color: var(--black);
+  pointer-events: none;
+}
+@media (hover: none) {
+  }
+
+/* ---------- statement (frames 1.5 to 2.9) ---------- */
+.statement {
+  position: relative;
+  height: 260vh;
+  /* overlaps the hero by all but its exit (set in Hero.jsx), so the
+     paragraph pins as soon as the hero's content has gone */
+  margin-top: calc(-1 * var(--hero-overlap, 0px));
+  /* it lies over the hero's buttons while they are on screen */
+  pointer-events: none;
+}
+.statement__text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: auto;
+  max-width: calc(863px + 2 * var(--pad));
+  text-align: center;
+  font: 400 clamp(26px, 2.78vw, 40px) / 1.35 var(--font-poppins);
+  color: var(--white);
+  z-index: 2;
+}
+.statement__text .w.hl {
+  font-weight: 400;
+}
+
+/* ---------- lime ---------- */
+.lime {
+  position: relative;
+  height: 220vh;
+  /* starts a screen early, under the end of the statement, so it is pinned
+     the moment the lime bloom is done: no dead stretch of plain lime to
+     scroll through before the question. Its own fill stays hidden until then
+     (Lime.jsx); the bloom is the lime you see. */
+  margin-top: -100vh;
+}
+.lime__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--lime);
+}
+/* the lime screen shrinking into the logo arrow (Lime.jsx) */
+.lime__morph {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  visibility: hidden;
+  pointer-events: none;
+}
+.lime__inner {
+  position: relative;
+  /* one centred question on the lime */
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+/* the same display voice as BEYOND GROWTH in the hero, in sentence case */
+.lime__title {
+  font: 800 clamp(38px, 5.9vw, 104px) / 1.04 var(--font-jakarta);
+  letter-spacing: var(--track-display);
+  color: var(--ink);
+}
+.lime__title-hl {
+  color: var(--white);
+}
+.lime__title > span {
+  display: block;
+  /* on narrow screens each line breaks evenly, never leaving a lone word */
+  text-wrap: balance;
+}
+
+/* ---------- stages: Ignite, Grow, Beyond growth ---------- */
+.stages {
+  position: relative;
+  height: 420vh;
+  /* slides up under the lime section so it is pinned half-way through the
+     lime-to-arrow morph: the Ignite copy fades in while the arrow is still
+     shrinking (Stages.jsx). 141vh = the lime's 220vh less the 79vh of its
+     scroll where the morph is half done (Lime.jsx) */
+  margin-top: -141vh;
+}
+.no-webgl .stages {
+  margin-top: 0;
+}
+.stages__panels {
+  position: relative;
+  height: 100%;
+}
+.stage {
+  position: absolute;
+  top: 33vh;
+  left: var(--pad);
+  max-width: 744px;
+  padding-right: 20px;
+}
+.stage__name {
+  font: 800 clamp(56px, 6.4vw, 104px) / 0.94 var(--font-jakarta);
+  letter-spacing: var(--track-display);
+  color: var(--ink);
+}
+.stage__promise {
+  margin-top: 36px;
+  font: 500 26px/31.2px var(--font-poppins);
+  color: var(--ink-strong);
+}
+.stage__copy {
+  margin-top: 20px;
+  max-width: 520px;
+  font: var(--font-intro);
+  color: var(--grey-700);
+}
+.stage__actions {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  margin-top: 28px;
+}
+.stages.is-dark .stage__name {
+  color: var(--white);
+}
+.stages.is-dark .stage__promise {
+  color: var(--grey-400);
+}
+.stages.is-dark .stage__copy {
+  color: #9a9a9a;
+}
+.stages.is-dark .arrow-link {
+  color: var(--white);
+}
+.stages.is-dark {
+  --arrow: var(--green);
+}
+.stages__index {
+  position: absolute;
+  bottom: 48px;
+  left: 0;
+  right: 0;
+  display: flex;
+  gap: 32px;
+  font: 500 14px/19.6px var(--font-poppins);
+  color: var(--grey-600);
+  transition: color 0.4s;
+}
+.stages__index li {
+  position: relative;
+  padding-top: 14px;
+  transition: color 0.4s;
+}
+.stages__index li::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: currentColor;
+  opacity: 0.25;
+  transition: opacity 0.4s;
+}
+.stages__index li span {
+  font-family: var(--font-jakarta);
+  margin-right: 6px;
+}
+.stages__index li.is-active {
+  color: var(--ink);
+}
+.stages__index li.is-active::before {
+  opacity: 1;
+}
+.stages.is-dark .stages__index {
+  color: #9a9a9a;
+}
+.stages.is-dark .stages__index li.is-active {
+  color: var(--white);
+}
+
+/* ---------- case studies: stacked cards ---------- */
+.cases {
+  position: relative;
+  background: var(--black);
+  color: var(--white);
+  padding: var(--section-y) 0;
+}
+.cases__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 24px 64px;
+  align-items: end;
+  margin-bottom: 72px;
+}
+.cases__title {
+  font: var(--font-section);
+  letter-spacing: var(--track-display);
+  text-wrap: balance;
+}
+.cases__head p {
+  max-width: 44ch;
+  font: var(--font-intro);
+  color: var(--on-dark-60);
+}
+.cases__stack {
+  /* where the first card sticks, how much lower each next one sticks, and the
+     one height every card shares, sized so the last card still fits */
+  --stick: 96px;
+  --step: 20px;
+  --card-h: min(560px, calc(100svh - var(--stick) - var(--step) * (var(--n) - 1) - 40px));
+  display: grid;
+  /* the gap is the stretch each card is held on its own before the next lands */
+  gap: 22vh;
+}
+/* each card sticks a little lower than the one before, so the stack shows.
+   The bottom margin evens out the stagger, so every card lets go at the same
+   moment at the end and the stack leaves as one piece */
+.case {
+  position: sticky;
+  top: calc(var(--stick) + var(--k) * var(--step));
+  margin-bottom: calc((var(--n) - 1 - var(--k)) * var(--step));
+}
+.case__in {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  height: var(--card-h);
+  border-radius: 32px;
+  background: #191e21;
+  overflow: hidden;
+  transform-origin: 50% 0;
+  will-change: transform, filter;
+}
+.case__tx {
+  display: flex;
+  flex-direction: column;
+  padding: 44px 48px;
+}
+.case__meta {
+  font: var(--font-label);
+  color: var(--white);
+}
+.case__big {
+  margin-top: auto;
+}
+.case__big b {
+  display: block;
+  /* full line height: the p in "Top 3" hangs below the baseline and
+     otherwise runs into the line under it */
+  font: 800 clamp(72px, 9vw, 152px) / 1 var(--font-jakarta);
+  letter-spacing: var(--track-display);
+  color: var(--green);
+  font-variant-numeric: tabular-nums;
+}
+.case__big span {
+  display: block;
+  max-width: 22ch;
+  margin-top: 12px;
+  font: 700 clamp(22px, 2vw, 30px) / 1.15 var(--font-jakarta);
+  letter-spacing: var(--track-head);
+}
+.case__link {
+  align-self: flex-start;
+  margin-top: 32px;
+  color: var(--white);
+}
+.case__media {
+  margin: 14px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #111;
+}
+.case__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(0.15);
+  transition: filter 0.6s, transform 0.8s var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .case__in:hover .case__media img {
+    filter: grayscale(0);
+    transform: scale(1.03);
+  }
+}
+.cases__more {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px 48px;
+  flex-wrap: wrap;
+  margin-top: 64px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+.cases__more p {
+  max-width: 56ch;
+  font: var(--font-intro);
+  color: var(--on-dark-60);
+}
+
+/* ---------- process (frames 8 and 8.5) ---------- */
+.process {
+  position: relative;
+  height: 340vh;
+  background: var(--black);
+  color: var(--white);
+}
+.process__head {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 32px;
+  padding-top: 12vh;
+}
+.process__head h2 {
+  font: 800 clamp(32px, 3.6vw, 56px) / 1.02 var(--font-jakarta);
+  letter-spacing: var(--track-head);
+}
+.process__head p {
+  margin-top: 14px;
+  max-width: 460px;
+  font: var(--font-intro);
+  color: var(--on-dark-60);
+}
+.process__head .process__count {
+  margin: 0;
+  max-width: none;
+  font: 800 clamp(32px, 3.6vw, 56px) / 1.02 var(--font-jakarta);
+  letter-spacing: var(--track-head);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--grey-500);
+}
+.process__count span {
+  color: var(--white);
+}
+.ring {
+  --size: 69vh;
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  left: calc(var(--size) * -0.62);
+  top: 26vh;
+}
+.ring__line {
+  width: 100%;
+  height: 100%;
+}
+.ring__spin {
+  position: absolute;
+  inset: 0;
+}
+.ring__dot,
+.ring__mark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform: rotate(var(--a)) translateX(calc(var(--size) / 2));
+}
+.ring__dot i {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: var(--grey-500);
+  transition: background-color 0.5s, transform 0.5s var(--ease-out);
+}
+.ring__dot b {
+  position: absolute;
+  left: 14px;
+  top: -16px;
+  font: 400 20px/32px var(--font-poppins);
+  color: var(--grey-400);
+  transition: color 0.5s;
+}
+.ring__dot.is-done i {
+  background: var(--white);
+}
+.ring__dot.is-active i {
+  background: var(--green);
+  transform: scale(1.3);
+}
+.ring__dot.is-active b {
+  top: -20px;
+  font: 800 28px/40px var(--font-jakarta);
+  letter-spacing: var(--track-head);
+  color: var(--white);
+}
+.ring__mark img {
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+}
+.process__list {
+  position: absolute;
+  left: calc(69vh * 0.38 + 96px);
+  top: 40vh;
+  width: min(600px, calc(100vw - 69vh * 0.38 - 96px - min(34vw, 50vh) - var(--pad) - 48px));
+}
+/* one step at a time: Process.jsx moves them up through the same spot */
+.step {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  will-change: transform, opacity, filter;
+}
+.step h3 {
+  font: 800 clamp(52px, 6.6vw, 116px) / 0.94 var(--font-jakarta);
+  letter-spacing: var(--track-display);
+  text-wrap: balance;
+}
+.step p {
+  margin-top: 28px;
+  max-width: 440px;
+  font: 400 18px/28px var(--font-poppins);
+  color: var(--on-dark-60);
+}
+.step__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+.step__tags li {
+  padding: 8px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 999px;
+  font: var(--font-label);
+  color: var(--white);
+}
+.process__dots {
+  position: absolute;
+  right: var(--pad);
+  top: calc(60.5vh - min(34vw, 50vh) / 2);
+  width: min(34vw, 50vh);
+  height: min(34vw, 50vh);
+}
+
+/* ---------- FAQ ---------- */
+.faq {
+  position: relative;
+  background: var(--black);
+  color: var(--white);
+  padding: var(--section-y) 0;
+}
+.faq__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 760px);
+  gap: 64px;
+}
+.faq__head h2 {
+  font: var(--font-section);
+  letter-spacing: var(--track-display);
+  text-wrap: balance;
+  max-width: 11ch;
+}
+.faq__head p {
+  margin-top: 20px;
+  max-width: 400px;
+  font: var(--font-intro);
+  color: var(--on-dark-60);
+}
+.faq__head a {
+  color: var(--white);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.faq__item {
+  border-bottom: 1px solid var(--on-dark-25);
+}
+.faq__item button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 24px 0;
+  text-align: left;
+  font: 500 20px/30px var(--font-poppins);
+}
+.faq__item button img {
+  flex: none;
+  transition: transform 0.5s var(--ease-out);
+}
+.faq__item.is-open button img {
+  transform: rotate(180deg);
+}
+.faq__a {
+  overflow: hidden;
+}
+.faq__a p {
+  padding-bottom: 24px;
+  max-width: 640px;
+  font: 400 16px/24px var(--font-poppins);
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* ---------- closing CTA: the line falls into place on green ---------- */
+.cta {
+  position: relative;
+  height: 280vh;
+  background: var(--green);
+  color: var(--ink);
+}
+.cta__stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+.cta__white {
+  position: absolute;
+  inset: 0;
+  background: var(--white);
+  clip-path: circle(0vmax at 50% 100%);
+  will-change: clip-path;
+}
+.cta__title {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(1240px, calc(100vw - 2 * var(--pad)));
+  translate: -50% -50%;
+  text-align: center;
+  pointer-events: none;
+}
+.cta__t {
+  margin: 0;
+  font: 800 clamp(46px, 8.2vw, 148px) / 0.94 var(--font-jakarta);
+  letter-spacing: var(--track-display);
+}
+.cta__t .w {
+  display: inline-block;
+  white-space: nowrap;
+  margin-right: 0.22em;
+}
+.cta__t .w:last-child {
+  margin-right: 0;
+}
+.cta__t .c {
+  position: relative;
+  display: inline-block;
+}
+.cta__t .g {
+  visibility: hidden;
+}
+/* each letter is three shards: a top slice, a middle wedge and a corner */
+.cta__t .s {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform, opacity;
+}
+.cta__t .s1 {
+  clip-path: polygon(-20% -40%, 120% -40%, 120% 38%, -20% 62%);
+}
+.cta__t .s2 {
+  clip-path: polygon(-20% 62%, 120% 38%, 120% 70%, 45% 140%, -20% 140%);
+}
+.cta__t .s3 {
+  clip-path: polygon(45% 140%, 120% 70%, 120% 140%);
+}
+.cta__t .ink {
+  color: var(--ink);
+}
+.cta__t .wh {
+  color: var(--white);
+}
+/* the shine: a hairline outline over every letter, with a light sweeping across */
+.cta__shine {
+  position: absolute;
+  inset: 0;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.55);
+  background: linear-gradient(105deg, transparent 0 42%, rgba(255, 255, 255, 0.95) 50%, transparent 58% 100%) no-repeat;
+  background-size: 260% 100%;
+  background-position: var(--sx, 130%) 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  opacity: 0;
+}
+.cta__shine .g {
+  visibility: visible;
+}
+.cta__end {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.cta__copy {
+  max-width: 30ch;
+  font: 700 clamp(28px, 3.2vw, 48px) / 1.1 var(--font-jakarta);
+  letter-spacing: var(--track-head);
+  text-wrap: balance;
+}
+.cta__actions {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  margin-top: 40px;
+}
+/* reduced motion: no pinning, everything in place on green */
+.cta.is-calm {
+  height: auto;
+}
+.cta.is-calm .cta__stage {
+  position: relative;
+  height: auto;
+  padding: 140px 0;
+}
+.cta.is-calm .cta__white,
+.cta.is-calm .cta__shine,
+.cta.is-calm .cta__t .s {
+  display: none;
+}
+.cta.is-calm .cta__t .g {
+  visibility: visible;
+}
+.cta.is-calm .cta__title,
+.cta.is-calm .cta__end {
+  position: relative;
+  left: auto;
+  top: auto;
+  translate: none;
+  margin: 0 auto;
+}
+.cta.is-calm .cta__end {
+  margin-top: 56px;
+}
+
+/* ---------- footer ---------- */
+.footer {
+  background: var(--black);
+  color: var(--white);
+  padding: 120px 0 40px;
+  /* the edge that slides in over the FAQ */
+  border-radius: 48px 48px 0 0;
+  border-top: 1px solid var(--on-dark-25);
+}
+.footer__top {
+  padding-bottom: 64px;
+}
+.footer__title {
+  font: 800 clamp(48px, 6vw, 104px) / 0.94 var(--font-jakarta);
+  letter-spacing: var(--track-display);
+}
+.footer__lead {
+  margin-top: 20px;
+  max-width: 470px;
+  font: var(--font-intro);
+  color: var(--on-dark-60);
+}
+.footer__social {
+  display: flex;
+  gap: 12px;
+  margin-top: 32px;
+}
+.footer__social a {
+  width: 44px;
+  height: 44px;
+  border-radius: 500px;
+  border: 1px solid var(--on-dark-60);
+  display: grid;
+  place-items: center;
+  transition: background-color 0.3s, color 0.3s;
+}
+@media (hover: hover) and (pointer: fine) {
+  .footer__social a:hover {
+  background: var(--white);
+  color: var(--surface-dark);
+}
+}
+.footer__cols {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+  border-top: 1px solid var(--on-dark-25);
+  padding: 48px 0;
+}
+.footer__cols h3 {
+  font: 500 16px/24px var(--font-poppins);
+}
+.footer__promise {
+  margin-top: 2px;
+  font: var(--font-label);
+  color: var(--on-dark-60);
+}
+.footer__cols ul {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.footer__cols a {
+  font: 400 15px/22.5px var(--font-poppins);
+  color: var(--on-dark-60);
+  transition: color 0.3s;
+}
+@media (hover: hover) and (pointer: fine) {
+  .footer__cols a:hover {
+  color: var(--white);
+}
+}
+.footer__base {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  border-top: 1px solid var(--on-dark-25);
+  padding-top: 48px;
+}
+/* the wordmark runs the full width of the page, edge to edge of the grid */
+.footer__logo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.footer__tag {
+  font: 500 20px/26px var(--font-jakarta);
+}
+.footer__legal {
+  font: 400 12px/28px var(--font-jakarta);
+  color: var(--on-dark-60);
+}
+
+/* ---------- no WebGL fallback ---------- */
+.no-webgl .statement {
+  margin-top: 0;
+}
+/* without the field there is no bloom: the lime section brings its own ground */
+.no-webgl .lime {
+  margin-top: 0;
+}
+.no-webgl .lime__fill {
+  visibility: visible !important;
+}
+.no-webgl .statement,
+.no-webgl .cta {
+  background: var(--black);
+}
+.no-webgl .stages {
+  background: var(--surface-subtle);
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 1024px) {
+  .drawer__inner {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .faq__inner,
+  .footer__cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 40px;
+  }
+}
+
+@media (max-width: 760px) {
+  .drawer__inner {
+    padding-top: calc(60px + env(safe-area-inset-top, 0px) + 28px);
+    padding-bottom: 40px;
+  }
+  .drawer__panel--services {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  /* no hover on phones: the menu shows the services, other items go straight
+     to their section */
+  .drawer__panel:not(.drawer__panel--services) {
+    display: none;
+  }
+  .drawer__panel--services {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+  .drawer__stage {
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+  }
+  .header__inner {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+  .header__logo,
+  .header__logo img {
+    width: 113px;
+    height: 28px;
+  }
+  .hero__actions {
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  /* phones: the two lines can't fit, so the sentence flows and balances;
+     "Beyond that." stays together (no-break space in Hero.jsx) */
+  .hero__title .line,
+  .hero__title .line > span {
+    display: inline;
+    white-space: normal;
+  }
+    /* BEYOND over GROWTH, each line fitted edge to edge in Hero.jsx */
+  .hero__display {
+    white-space: normal;
+  }
+  .hero__word {
+    display: block;
+    white-space: nowrap;
+  }
+  .statement__text {
+    padding-inline: 24px;
+  }
+  .stage {
+    top: auto;
+    bottom: 120px;
+  }
+  .stage__promise {
+    margin-top: 20px;
+    font-size: 22px;
+  }
+  .stage__copy {
+    font-size: 17px;
+    line-height: 27px;
+  }
+  .stage__actions {
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .stages__index {
+    bottom: 32px;
+    gap: 16px;
+    font-size: 12px;
+  }
+  .cases__head {
+    grid-template-columns: 1fr;
+    margin-bottom: 40px;
+  }
+  .cases__stack {
+    --stick: 80px;
+    --step: 12px;
+    --card-h: min(620px, calc(100svh - var(--stick) - var(--step) * (var(--n) - 1) - 24px));
+  }
+  .case__in {
+    display: flex;
+    flex-direction: column;
+  }
+  .case__media {
+    order: -1;
+    flex: 1 1 auto;
+    min-height: 0;
+    margin: 10px 10px 0;
+  }
+  .case__tx {
+    padding: 24px 24px 28px;
+  }
+  .case__big {
+    margin-top: 28px;
+  }
+  .case__big b {
+    font-size: 64px;
+  }
+  .case__big span {
+    font-size: 20px;
+  }
+  .process__head h2 {
+    font-size: 36px;
+    line-height: 1;
+  }
+  .ring {
+    --size: 52vh;
+    top: 34vh;
+  }
+  .process__head .process__count {
+    font-size: 24px;
+  }
+  .process__list {
+    left: calc(52vh * 0.38 + 36px);
+    top: 54vh;
+    width: auto;
+    right: var(--pad);
+  }
+  .step h3 {
+    font-size: 36px;
+  }
+  .step p {
+    margin-top: 16px;
+    font-size: 15px;
+    line-height: 22.5px;
+  }
+  .step__tags {
+    margin-top: 16px;
+  }
+  .step__tags li {
+    padding: 6px 12px;
+    font-size: 12px;
+    line-height: 16px;
+  }
+  .process__dots {
+    top: 37vh;
+    width: 30vw;
+    height: 30vw;
+  }
+  .ring__dot b {
+    display: none;
+  }
+  .footer {
+    border-radius: 32px 32px 0 0;
+  }
+  .footer__cols,
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
