@@ -102,6 +102,9 @@ KEYS.beyond = {
 KEYS.cta = { ...DARK_DOTS, tilt: 0.85, yaw: -0.2 };
 
 
+// how far the camera moves on phones during the stages (world units)
+const NARROW = { x: 9, z: 24, d: -10 };
+
 function computeTarget(p) {
   let s = KEYS.hero;
   s = mix(s, KEYS.dark, p.darkIn);
@@ -141,6 +144,16 @@ function computeTarget(p) {
       tz: s.tz - go * 3.2 * Math.sin(u * Math.PI * 1.5),
       dist: s.dist + go * 3 * Math.sin(u * Math.PI * 6) * 0.5,
     };
+  }
+  // Phones: the stage copy fills the bottom half and the visuals (the ignite
+  // patch, the skyscrapers, the logo) sit right of centre, off a narrow
+  // screen. Slide the camera over so they land in the empty top half.
+  const narrow = typeof window !== 'undefined' && window.innerWidth / window.innerHeight < 0.8;
+  if (narrow) {
+    const k = p.stagesIn * (1 - p.casesIn);
+    // the Beyond growth logo stands taller, so it needs half the push back
+    const z = NARROW.z * (1 - 0.5 * clamp((st - 0.6) / 0.18));
+    if (k > 0) s = { ...s, tx: s.tx + k * NARROW.x, tz: s.tz + k * z, dist: s.dist + k * NARROW.d };
   }
   s = mix(s, KEYS.cta, p.ctaIn);
   return s;
