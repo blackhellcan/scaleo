@@ -74,8 +74,8 @@ export default function Process() {
       <div className="sticky">
         <div className="process__head container">
           <div>
-            <h2 id="process-title">From first call to launch</h2>
-            <p>Four steps, clear owners and a timeline you can put in your calendar.</p>
+            <h2 id="process-title">No black box. Just four steps.</h2>
+            <p>Clear owners, real dates and a price before anything starts. You’ll always know what’s happening and who’s on it.</p>
           </div>
           <p className="process__count" aria-hidden="true">
             <span>0{active + 1}</span> / 0{steps.length}

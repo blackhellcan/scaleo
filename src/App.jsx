@@ -2,6 +2,9 @@ import { useCallback, useEffect, useRef } from 'react';
 import { initScroll, lockScroll, ScrollTrigger } from './lib/scroll.js';
 import { handoff } from './lib/motion.js';
 import Splash from './components/Splash.jsx';
+import Cover from './components/Cover.jsx';
+import Modals from './components/Modals.jsx';
+import { arrivedUnderCover } from './lib/cover.js';
 import Header from './components/Header.jsx';
 import Hero from './components/Hero.jsx';
 import Statement from './components/Statement.jsx';
@@ -72,7 +75,7 @@ export default function App() {
     <>
       <a className="skip-link" href="#main">Skip to content</a>
       <canvas className="field" ref={canvas} aria-hidden="true" />
-      <Splash onDone={onSplashDone} />
+      <Splash onDone={onSplashDone} skip={arrivedUnderCover} />
       <Header />
       <main id="main">
         <Hero />
@@ -85,6 +88,8 @@ export default function App() {
         <Faq />
       </main>
       <Footer />
+      <Cover />
+      <Modals />
     </>
   );
 }

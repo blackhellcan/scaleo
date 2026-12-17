@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "pages": "node scripts/pages.mjs"
   },
   "dependencies": {
     "animejs": "^5.1.0",

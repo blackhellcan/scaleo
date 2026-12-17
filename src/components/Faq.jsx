@@ -27,9 +27,9 @@ export default function Faq() {
     <section className="faq" data-theme="dark" ref={root} aria-labelledby="faq-title">
       <div className="faq__inner container">
         <div className="faq__head">
-          <h2 id="faq-title">Questions you’re probably asking.</h2>
+          <h2 id="faq-title">Good questions. Straight answers.</h2>
           <p>
-            Still curious? <a href="mailto:info@scaleo.digital">Ask us</a>. A real person replies within one working day.
+            Still curious? <a href="mailto:info@scaleo.digital">Ask us</a>. A real person, not a bot, replies within one working day.
           </p>
         </div>
         <ul className="faq__list">

@@ -12,17 +12,16 @@ import { asset } from '../lib/asset.js';
 
 // the closing heading, word by word, with the colour of each word on green
 const CTA_WORDS = [
+  ['Done', 'ink'],
+  ['guessing?', 'ink'],
   ['Let’s', 'ink'],
   ['plan', 'ink'],
-  ['your', 'ink'],
-  ['next', 'wh'],
-  ['stage', 'wh'],
-  ['of', 'ink'],
-  ['growth.', 'wh'],
+  ['what’s', 'wh'],
+  ['next.', 'wh'],
 ];
 
 /*
-  Closing CTA. The page turns green and "Let’s plan your next stage of growth."
+  Closing CTA. The page turns green and "Done guessing? Let’s plan what’s next."
   falls into place in pieces: every letter is cut into three shards that fly
   in from all sides and lock together. A light sweeps across the finished
   line, then a white circle rises from the bottom, carries the line away and
@@ -78,7 +77,7 @@ export function Cta() {
         <div className="cta__white" aria-hidden="true" />
         <div className="cta__title">
           <h2 className="cta__t" id="cta-title">
-            <span className="sr-only">Let’s plan your next stage of growth.</span>
+            <span className="sr-only">Done guessing? Let’s plan what’s next.</span>
             <span aria-hidden="true">
               {CTA_WORDS.map(([w, tone], wi) => (
                 <span className={`w ${tone}`} key={wi}>
@@ -108,10 +107,10 @@ export function Cta() {
           </p>
         </div>
         <div className="cta__end container">
-          <p className="cta__copy">Five questions, two minutes. If we’re not the right partner, we’ll say so and point you somewhere better.</p>
+          <p className="cta__copy">Five questions, two minutes. If we’re not the right partner, we’ll tell you straight and point you somewhere better.</p>
           <div className="cta__actions">
-            <a className="btn btn--ink" href="#contact">Check your fit</a>
-            <a className="arrow-link" href="#contact">Book a call</a>
+            <a className="btn btn--ink" href="#contact" data-modal="fit">Check your fit</a>
+            <a className="arrow-link" href="#contact" data-modal="call">Book a call</a>
           </div>
         </div>
       </div>
@@ -131,15 +130,17 @@ export function Footer() {
         scrollTrigger: { trigger: root.current, start: 'top 75%' },
       });
 
-      // the footer slides in over the FAQ: while the footer rises, the FAQ is
-      // carried down by exactly the distance scrolled, so it holds still on
+      // the footer slides in over the last section (the FAQ at home, the
+      // closing section on inner pages): while the footer rises, that section
+      // is carried down by exactly the distance scrolled, so it holds still on
       // screen and dims as it is covered
-      const faq = document.querySelector('.faq');
-      if (faq && !reduced) {
-        const cover = () => Math.min(root.current.offsetHeight, window.innerHeight);
+      const last = document.querySelector('.faq') || document.querySelector('#main > :last-child');
+      if (last && !reduced) {
+        const cover = () => Math.min(root.current.offsetHeight, window.innerHeight, last.offsetHeight);
         const st = { trigger: root.current, start: 'top bottom', end: () => `+=${cover()}`, scrub: true, invalidateOnRefresh: true };
-        gsap.fromTo(faq, { y: 0 }, { y: cover, ease: 'none', scrollTrigger: st });
-        gsap.fromTo(faq.querySelector('.faq__inner'), { opacity: 1 }, { opacity: 0.25, ease: 'none', scrollTrigger: { ...st } });
+        gsap.fromTo(last, { y: 0 }, { y: cover, ease: 'none', scrollTrigger: st });
+        const inner = last.querySelector('.faq__inner') || last.firstElementChild || last;
+        gsap.fromTo(inner, { opacity: 1 }, { opacity: 0.25, ease: 'none', scrollTrigger: { ...st } });
       }
     }, root);
     return () => ctx.revert();
@@ -153,7 +154,7 @@ export function Footer() {
             <h2 className="footer__title">
               <span className="line"><span>Beyond growth.</span></span>
             </h2>
-            <p className="footer__lead">Digital marketing and growth systems for startups and growing businesses: practical marketing, measurable progress, long-term systems.</p>
+            <p className="footer__lead">Websites, ads and growth systems for startups and growing businesses. Practical marketing, progress you can measure and systems that last.</p>
             <ul className="footer__social" aria-label="Scaleo on social media">
               {socials.map((s) => (
                 <li key={s.label}>
@@ -167,11 +168,13 @@ export function Footer() {
         <nav className="footer__cols" aria-label="Footer">
           {footerColumns.map((c) => (
             <div key={c.title}>
-              <h3>{c.title}</h3>
+              <h3>{c.page ? <a href={import.meta.env.BASE_URL + c.page}>{c.title}</a> : c.title}</h3>
               {c.promise && <p className="footer__promise">{c.promise}</p>}
               <ul>
-                {c.links.map((l) => (
-                  <li key={l}><a href="#">{l}</a></li>
+                {c.links.map(([label, to]) => (
+                  <li key={label}>
+                    <a href={/^(https?:|#)/.test(to) ? to : import.meta.env.BASE_URL + to}>{label}</a>
+                  </li>
                 ))}
               </ul>
             </div>

@@ -8,8 +8,9 @@ import { progress } from '../field/progress.js';
 // After a hold, the dots turn lime and grow until the screen is solid lime,
 // which becomes the ground of the lime section that follows.
 const parts = [
-  ['We build ', 0], ['brands', 1], [', run ', 0], ['online shops', 1], [', fine-tune ', 0], ['campaigns', 1],
-  [' and shoot ', 0], ['content', 1], [' that sells. We are only done when ', 0], ['your numbers', 1], [' show it.', 0],
+  ['No vanity metrics. No fluff. We build ', 0], ['brands', 1], [', launch ', 0], ['online shops', 1], [', sharpen ', 0],
+  ['campaigns', 1], [' and shoot ', 0], ['content', 1], [' that sells, and we’re not done until ', 0], ['your numbers', 1],
+  [' say so.', 0],
 ];
 
 // one span per word, so the fill can travel word by word

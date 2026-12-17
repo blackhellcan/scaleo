@@ -33,7 +33,8 @@ const markWidth = () => Math.min(202, Math.max(108, window.innerWidth * 0.14));
   5. The scroll lock releases: the header slides down, then the hero follows
      (Hero.jsx listens for `scaleo:intro`).
 */
-export default function Splash({ onDone }) {
+// `skip`: the page was reached under the page cover, so the intro is not replayed
+export default function Splash({ onDone, skip = false }) {
   const root = useRef(null);
   const svg = useRef(null);
 
@@ -54,6 +55,15 @@ export default function Splash({ onDone }) {
       progress.intro = 1;
       finish();
       return;
+    }
+    // under the page cover: no intro; the hero enters as the cover lifts off
+    // (after every component has mounted and is listening for scaleo:intro)
+    if (skip) {
+      progress.intro = 1;
+      el.style.display = 'none';
+      art.style.display = 'none';
+      const t = setTimeout(finish, 450);
+      return () => clearTimeout(t);
     }
 
     // camera: `s` is the zoom factor; the viewBox is fitted to the screen each frame
@@ -109,7 +119,7 @@ export default function Splash({ onDone }) {
       tl.kill();
       window.removeEventListener('resize', frame);
     };
-  }, [onDone]);
+  }, [onDone, skip]);
 
   return (
     <>

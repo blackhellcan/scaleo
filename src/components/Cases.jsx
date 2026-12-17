@@ -10,7 +10,7 @@ function splitResult(r) {
 }
 
 /*
-  Work that moved the numbers: one card per case study. The cards stick near
+  Proof beats promises: one card per case study. The cards stick near
   the top of the screen and stack as you scroll; each one that is covered
   sinks back (a little smaller and darker) as the next lands on it.
 */
@@ -68,8 +68,8 @@ export default function Cases() {
     <section className="cases" id="work" data-theme="dark" ref={root} aria-labelledby="cases-title">
       <div className="container">
         <div className="cases__head">
-          <h2 className="cases__title" id="cases-title">Work that moved the numbers.</h2>
-          <p>A closer look at how we build presence, win customers and set up the systems behind them, across every stage.</p>
+          <h2 className="cases__title" id="cases-title">Proof beats promises.</h2>
+          <p>Different businesses, different stages, same question at the end of every project: did the numbers move?</p>
         </div>
 
         <ol className="cases__stack" style={{ '--n': cases.length }}>
@@ -84,7 +84,7 @@ export default function Cases() {
                       {fig && <b>{fig}</b>}
                       <span>{rest}</span>
                     </p>
-                    <a className="arrow-link case__link" href="#contact" aria-label={`Read the ${c.client} case study`}>
+                    <a className="arrow-link case__link" href={`${import.meta.env.BASE_URL}case-studies/`} aria-label={`Read the ${c.client} case study`}>
                       Read the case study
                     </a>
                   </div>
@@ -98,8 +98,8 @@ export default function Cases() {
         </ol>
 
         <div className="cases__more">
-          <p>Your industry not listed? Tell us what you sell and who buys it. We’ll tell you honestly whether we can help.</p>
-          <a className="btn btn--green" href="#contact">Let’s talk</a>
+          <p>Don’t see your industry? Tell us what you sell and who buys it. If we can’t help, we’ll say so and save us both the meeting.</p>
+          <a className="btn btn--green" href="#contact" data-modal="contact">Let’s talk</a>
         </div>
       </div>
     </section>

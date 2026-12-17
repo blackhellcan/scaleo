@@ -169,13 +169,13 @@ export default function Hero() {
     <section className="hero" id="top" data-theme="light" ref={root}>
       <div className="hero__content container">
         <h1 className="hero__title">
-          <span className="line"><span>If you’re looking for a traditional</span></span>{' '}
-          <span className="line"><span>marketing agency, we’re Beyond that.</span></span>
+          <span className="line"><span>Most agencies stop at clicks.</span></span>{' '}
+          <span className="line"><span>We go Beyond them.</span></span>
         </h1>
-        <p className="hero__lede">Websites, ads and growth systems for small and medium businesses.</p>
+        <p className="hero__lede">Websites, ads and growth systems for small and medium businesses. Built to win customers, not compliments.</p>
         <div className="hero__actions">
-          <a className="btn btn--green" href="#fit">Check your fit</a>
-          <a className="arrow-link" href="#work">
+          <a className="btn btn--green" href="#fit" data-modal="fit">Check your fit</a>
+          <a className="arrow-link" href={`${import.meta.env.BASE_URL}case-studies/`}>
             See the work
           </a>
         </div>

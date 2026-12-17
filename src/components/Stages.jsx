@@ -99,8 +99,8 @@ export default function Stages() {
               <p className="stage__promise">{s.promise}</p>
               <p className="stage__copy">{s.copy}</p>
               <div className="stage__actions">
-                <a className="btn btn--green" href="#contact" tabIndex={i === active ? 0 : -1}>{s.cta}</a>
-                <a className="arrow-link" href="#contact" tabIndex={i === active ? 0 : -1}>
+                <a className="btn btn--green" href="#contact" data-modal="enquiry" data-stage={s.key} tabIndex={i === active ? 0 : -1}>{s.cta}</a>
+                <a className="arrow-link" href={s.page ? import.meta.env.BASE_URL + s.page : '#contact'} tabIndex={i === active ? 0 : -1}>
                   Know more
                 </a>
               </div>

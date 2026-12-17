@@ -156,7 +156,7 @@ export default function Lime() {
         </svg>
         <div className="lime__inner container">
           <h2 className="lime__title" id="lime-title">
-            <span>What does our</span> <span className="lime__title-hl">marketing agency do for you?</span>
+            <span>Here’s what we</span> <span className="lime__title-hl">actually do for you.</span>
           </h2>
         </div>
       </div>

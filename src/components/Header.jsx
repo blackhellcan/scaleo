@@ -4,10 +4,14 @@ import { scroll } from '../lib/scroll.js';
 import { snap } from '../lib/motion.js';
 import { asset } from '../lib/asset.js';
 
+const page = (p) => `${import.meta.env.BASE_URL}${p}`;
+
 // Hides on scroll down, slides back on scroll up, and swaps to the dark logo
 // whenever the section underneath it is dark. "Menu" opens a push-down drawer:
 // the whole site slides down by the drawer's height to reveal the links.
-export default function Header() {
+// `home` is the home page's URL on inner pages: links then go back to its
+// sections instead of travelling within the current page.
+export default function Header({ home = '' }) {
   const ref = useRef(null);
   const drawer = useRef(null);
   const button = useRef(null);
@@ -87,8 +91,10 @@ export default function Header() {
   }, [open]);
 
   const go = (e, href) => {
-    const target = document.querySelector(href);
     setOpen(false);
+    // inner pages and links to other pages: the browser (and the cover) take over
+    if (home || !href || !href.startsWith('#')) return;
+    const target = document.querySelector(href);
     if (!target) return;
     e.preventDefault();
     // let the page settle back into place before travelling
@@ -107,13 +113,13 @@ export default function Header() {
           <nav className="drawer__nav" aria-label="Main">
             {nav.map((n, i) => (
               <a
-                key={n.href}
-                href={n.href}
+                key={n.label}
+                href={n.page ? page(n.page) : home + n.href}
                 className={i === active ? 'is-active' : undefined}
                 style={{ '--i': i }}
                 onPointerEnter={() => setActive(i)}
                 onFocus={() => setActive(i)}
-                onClick={(e) => go(e, n.href)}
+                onClick={(e) => go(e, n.page ? null : n.href)}
               >
                 {n.label}
               </a>
@@ -125,12 +131,14 @@ export default function Header() {
             <div className="drawer__panel drawer__panel--services" data-on={active === 0 || undefined} aria-hidden={active !== 0}>
               {serviceGroups.map((g, i) => (
                 <div className="drawer__group" key={g.name} style={{ '--i': i }}>
-                  <h2 className="drawer__stage">{g.name}</h2>
+                  <h2 className="drawer__stage">
+                    <a href={page(g.page)} tabIndex={active === 0 ? 0 : -1} onClick={() => setOpen(false)}>{g.name}</a>
+                  </h2>
                   <ul>
-                    {g.items.map((item) => (
-                      <li key={item}>
-                        <a href="#services" tabIndex={active === 0 ? 0 : -1} onClick={(e) => go(e, '#services')}>
-                          {item}
+                    {g.items.map(([label, slug]) => (
+                      <li key={slug}>
+                        <a href={page(`services/${slug}/`)} tabIndex={active === 0 ? 0 : -1} onClick={() => setOpen(false)}>
+                          {label}
                         </a>
                       </li>
                     ))}
@@ -141,7 +149,7 @@ export default function Header() {
             <div className="drawer__panel drawer__panel--work" data-on={active === 1 || undefined} aria-hidden={active !== 1}>
               <div className="drawer__cases">
                 {menuCases.map((c) => (
-                  <a key={c.src} className="drawer__case" href="#work" tabIndex={active === 1 ? 0 : -1} onClick={(e) => go(e, '#work')}>
+                  <a key={c.src} className="drawer__case" href={page('case-studies/')} tabIndex={active === 1 ? 0 : -1} onClick={() => setOpen(false)}>
                     <span className="drawer__case-media">
                       <img src={c.src} alt="" loading="lazy" />
                     </span>
@@ -150,7 +158,7 @@ export default function Header() {
                   </a>
                 ))}
               </div>
-              <a className="drawer__more" href="#work" tabIndex={active === 1 ? 0 : -1} onClick={(e) => go(e, '#work')}>
+              <a className="drawer__more" href={page('case-studies/')} tabIndex={active === 1 ? 0 : -1} onClick={() => setOpen(false)}>
                 View more
               </a>
             </div>
@@ -163,7 +171,7 @@ export default function Header() {
                   </li>
                 ))}
               </ul>
-              <a className="drawer__more" href="#insights" tabIndex={active === 2 ? 0 : -1} onClick={(e) => go(e, '#insights')}>
+              <a className="drawer__more" href={page('insights/')} tabIndex={active === 2 ? 0 : -1} onClick={() => setOpen(false)}>
                 View more
               </a>
             </div>
@@ -173,7 +181,7 @@ export default function Header() {
                 and set up the systems that turn visitors into customers, then keep tuning what works until the numbers
                 show it.
               </p>
-              <a className="btn btn--green drawer__cta" href="#about" tabIndex={active === 3 ? 0 : -1} onClick={(e) => go(e, '#about')}>
+              <a className="btn btn--green drawer__cta" href={page('about/')} tabIndex={active === 3 ? 0 : -1} onClick={() => setOpen(false)}>
                 Know more
               </a>
             </div>
@@ -187,7 +195,7 @@ export default function Header() {
         className={`header header--${shown}${hidden && !drawerShown ? ' is-hidden' : ''}${solid ? ' is-solid' : ''}${open ? ' is-open' : ''}${drawerShown ? ' is-drawer' : ''}`}
       >
         <div className="header__inner container">
-          <a href="#top" className="header__logo" onClick={(e) => go(e, '#top')} aria-label="Scaleo Digital, back to top">
+          <a href={home || '#top'} className="header__logo" onClick={(e) => go(e, '#top')} aria-label={home ? 'Scaleo Digital home' : 'Scaleo Digital, back to top'}>
             <img src={asset('assets/logo-full.svg')} alt="" width="121" height="30" className="logo-light" />
             <img src={asset('assets/logo-dark.svg')} alt="" width="121" height="30" className="logo-dark" />
             <img src={asset('assets/logo-lime.svg')} alt="" width="121" height="30" className="logo-lime" />

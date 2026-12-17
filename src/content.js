@@ -4,32 +4,37 @@ import { asset } from './lib/asset.js';
 // placeholder waiting for real data from the Scaleo team.
 
 // the push-down menu: page links on the left, Services open by default
+// `href` is a section of the home page; `page` is an inner page
 export const nav = [
   { label: 'Services', href: '#services' },
-  { label: 'Our work', href: '#work' },
-  { label: 'Insights', href: '#insights' },
-  { label: 'About us', href: '#about' },
+  { label: 'Our work', page: 'case-studies/' },
+  { label: 'Insights', page: 'insights/' },
+  { label: 'About us', page: 'about/' },
 ];
 
 // what sits under each stage, shown beside Services in the menu
 export const serviceGroups = [
+  // each item: [label, the service page's slug under services/]
   {
     name: 'Ignite',
-    items: ['Website design and development', 'E-commerce websites', 'Online presence set-up'],
+    page: 'services/ignite/',
+    items: [['Website design and development', 'website-development'], ['E-commerce websites', 'ecommerce-website-development'], ['Online presence set-up', 'online-presence-setup']],
   },
   {
     name: 'Grow',
-    items: ['Google Ads', 'Meta Ads', 'SEO', 'AEO / GEO', 'SMO', 'Lead generation'],
+    page: 'services/grow/',
+    items: [['Google Ads', 'google-ads'], ['Meta Ads', 'meta-ads'], ['SEO', 'seo'], ['AEO / GEO', 'ai-search-optimisation'], ['SMO', 'smo'], ['Lead generation', 'lead-generation']],
   },
   {
     name: 'Beyond growth',
+    page: 'services/beyond-growth/',
     items: [
-      'CRO',
-      'CRM implementation',
-      'Marketing automation',
-      'Analytics and attribution',
-      'Remarketing and retention',
-      'AI-powered marketing',
+      ['CRO', 'cro'],
+      ['CRM implementation', 'crm-implementation'],
+      ['Marketing automation', 'marketing-automation'],
+      ['Analytics and attribution', 'analytics-and-attribution'],
+      ['Remarketing and retention', 'remarketing-and-retention'],
+      ['AI-powered marketing', 'ai-powered-marketing'],
     ],
   },
 ];
@@ -39,22 +44,25 @@ export const stages = [
     key: 'ignite',
     name: 'Ignite',
     promise: 'Establish your presence.',
-    copy: 'Website development, e-commerce builds and online presence setup. The foundations every later campaign stands on.',
+    copy: 'A website that pulls its weight, a shop that’s ready to sell and a presence people can actually find. Everything after this stands on it.',
     cta: 'Ignite now',
+    page: 'services/ignite/',
   },
   {
     key: 'grow',
     name: 'Grow',
     promise: 'Attract. Acquire. Grow.',
-    copy: 'Google Ads, Meta Ads, SEO, AI search optimisation, social and lead generation. Demand you can see, measure and steer.',
+    copy: 'Google Ads, Meta Ads, SEO, AI search and social, tuned for leads you can count, not likes you can screenshot.',
     cta: 'Let’s grow',
+    page: 'services/grow/',
   },
   {
     key: 'beyond',
     name: 'Beyond growth',
     promise: 'Optimise. Expand. Scale.',
-    copy: 'CRO, CRM implementation, marketing automation, analytics and retention. The systems that keep growth compounding.',
+    copy: 'CRO, CRM, automation, analytics and retention. The unglamorous systems that turn one good month into a habit.',
     cta: 'I’m ready',
+    page: 'services/beyond-growth/',
   },
 ];
 
@@ -109,19 +117,23 @@ export const footerColumns = [
   {
     title: 'Ignite',
     promise: 'Establish your presence.',
-    links: ['Website development', 'E-commerce website development', 'Online presence setup'],
+    page: 'services/ignite/',
+    links: [['Website development', 'services/website-development/'], ['E-commerce website development', 'services/ecommerce-website-development/'], ['Online presence setup', 'services/online-presence-setup/']],
   },
   {
     title: 'Grow',
     promise: 'Attract. Acquire. Grow.',
-    links: ['Google Ads', 'Meta Ads', 'SEO', 'AI search optimisation', 'SMO', 'Lead generation'],
+    page: 'services/grow/',
+    links: [['Google Ads', 'services/google-ads/'], ['Meta Ads', 'services/meta-ads/'], ['SEO', 'services/seo/'], ['AI search optimisation', 'services/ai-search-optimisation/'], ['SMO', 'services/smo/'], ['Lead generation', 'services/lead-generation/']],
   },
   {
     title: 'Beyond growth',
     promise: 'Optimise. Expand. Scale.',
-    links: ['CRO', 'CRM implementation', 'Marketing automation', 'Analytics & attribution', 'Remarketing & retention', 'AI-powered marketing'],
+    page: 'services/beyond-growth/',
+    links: [['CRO', 'services/cro/'], ['CRM implementation', 'services/crm-implementation/'], ['Marketing automation', 'services/marketing-automation/'], ['Analytics & attribution', 'services/analytics-and-attribution/'], ['Remarketing & retention', 'services/remarketing-and-retention/'], ['AI-powered marketing', 'services/ai-powered-marketing/']],
   },
-  { title: 'Company', links: ['About', 'Careers', 'Insights', 'Growth audit', 'Contact'] },
+  // a link starting with http or # is used as it is; the rest are site pages
+  { title: 'Company', links: [['About', 'about/'], ['Careers', 'https://scaleo.digital/careers/'], ['Case studies', 'case-studies/'], ['Insights', 'insights/'], ['Contact', '#contact']] },
 ];
 
 export const contact = {
