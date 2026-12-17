@@ -3,6 +3,7 @@ import { gsap, reduced } from '../lib/scroll.js';
 import { EASE, T } from '../lib/motion.js';
 import { footerColumns } from '../content.js';
 import { socials } from './Icons.jsx';
+import { asset } from '../lib/asset.js';
 
 /* Suggested closing run (pages 10 to 12):
    10. Secondary CTA: the arrow field comes back, dark, with the pointer focus
@@ -178,7 +179,7 @@ export function Footer() {
         </nav>
 
         <div className="footer__base">
-          <img src="/assets/logo-dark.svg" alt="Scaleo Digital" width="222" height="56" className="footer__logo" />
+          <img src={asset('assets/logo-dark.svg')} alt="Scaleo Digital" width="222" height="56" className="footer__logo" />
           <p className="footer__legal">© 2026 Scaleo Digital · scaleo.digital</p>
         </div>
       </div>

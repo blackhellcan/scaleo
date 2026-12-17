@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { nav, serviceGroups, menuCases, menuInsights } from '../content.js';
 import { scroll } from '../lib/scroll.js';
 import { snap } from '../lib/motion.js';
+import { asset } from '../lib/asset.js';
 
 // Hides on scroll down, slides back on scroll up, and swaps to the dark logo
 // whenever the section underneath it is dark. "Menu" opens a push-down drawer:
@@ -187,9 +188,9 @@ export default function Header() {
       >
         <div className="header__inner container">
           <a href="#top" className="header__logo" onClick={(e) => go(e, '#top')} aria-label="Scaleo Digital, back to top">
-            <img src="/assets/logo-full.svg" alt="" width="121" height="30" className="logo-light" />
-            <img src="/assets/logo-dark.svg" alt="" width="121" height="30" className="logo-dark" />
-            <img src="/assets/logo-lime.svg" alt="" width="121" height="30" className="logo-lime" />
+            <img src={asset('assets/logo-full.svg')} alt="" width="121" height="30" className="logo-light" />
+            <img src={asset('assets/logo-dark.svg')} alt="" width="121" height="30" className="logo-dark" />
+            <img src={asset('assets/logo-lime.svg')} alt="" width="121" height="30" className="logo-lime" />
           </a>
           <button
             ref={button}

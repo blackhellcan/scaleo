@@ -3,6 +3,7 @@ import { gsap, clamp, reduced } from '../lib/scroll.js';
 import { steps } from '../content.js';
 import { T } from '../lib/motion.js';
 import ProcessDots from './ProcessDots.jsx';
+import { asset } from '../lib/asset.js';
 
 const STEP_DEG = 29; // spacing between steps on the ring
 const START_DEG = -65; // the Scaleo "o" marks where the journey starts
@@ -82,10 +83,10 @@ export default function Process() {
         </div>
 
         <div className="ring" aria-hidden="true">
-          <img className="ring__line" src="/assets/process-ring.svg" alt="" width="707" height="707" />
+          <img className="ring__line" src={asset('assets/process-ring.svg')} alt="" width="707" height="707" />
           <div className="ring__spin">
             <span className="ring__mark" style={{ '--a': `${START_DEG}deg` }}>
-              <img src="/assets/process-o-85.svg" alt="" width="14" height="14" />
+              <img src={asset('assets/process-o-85.svg')} alt="" width="14" height="14" />
             </span>
             {steps.map((s, i) => (
               <span key={i} className={`ring__dot${i === active ? ' is-active' : i < active ? ' is-done' : ''}`} style={{ '--a': `${i * STEP_DEG}deg` }}>

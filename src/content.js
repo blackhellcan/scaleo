@@ -1,3 +1,5 @@
+import { asset } from './lib/asset.js';
+
 // Copy comes from the Figma file. Anything in [square brackets] is a
 // placeholder waiting for real data from the Scaleo team.
 
@@ -59,11 +61,11 @@ export const stages = [
 // Images and positions follow the Figma "7" frame.
 // DUMMY CONTENT: client names and results are placeholders until real case studies are in
 export const cases = [
-  { col: 0, src: '/assets/case-3.png', client: 'Greenfield Homes', result: '3.2× more qualified leads in 90 days' },
-  { col: 0, src: '/assets/case-4.png', client: 'Brightline Dental', result: '68% more booked appointments from Google Ads' },
-  { col: 1, src: '/assets/case-1.png', client: 'Lumen Realty', result: '41% lower cost per lead on Meta Ads' },
-  { col: 1, src: '/assets/case-5.png', client: 'Kova Skincare', result: '2.4× online revenue after the store rebuild' },
-  { col: 2, src: '/assets/case-2.png', client: 'Northpeak Consulting', result: 'Top 3 on Google for 18 core search terms' },
+  { col: 0, src: asset('assets/case-3.png'), client: 'Greenfield Homes', result: '3.2× more qualified leads in 90 days' },
+  { col: 0, src: asset('assets/case-4.png'), client: 'Brightline Dental', result: '68% more booked appointments from Google Ads' },
+  { col: 1, src: asset('assets/case-1.png'), client: 'Lumen Realty', result: '41% lower cost per lead on Meta Ads' },
+  { col: 1, src: asset('assets/case-5.png'), client: 'Kova Skincare', result: '2.4× online revenue after the store rebuild' },
+  { col: 2, src: asset('assets/case-2.png'), client: 'Northpeak Consulting', result: 'Top 3 on Google for 18 core search terms' },
 ].map((c) => ({ ...c, alt: `${c.client} case study` }));
 
 // tags restate each step's copy as short labels; they add no new claims

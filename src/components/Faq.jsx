@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import { gsap, reduced } from '../lib/scroll.js';
 import { EASE } from '../lib/motion.js';
 import { faqs } from '../content.js';
+import { asset } from '../lib/asset.js';
 
 export default function Faq() {
   const root = useRef(null);
@@ -37,7 +38,7 @@ export default function Faq() {
               <h3>
                 <button aria-expanded={i === open} aria-controls={`faq-a-${i}`} id={`faq-q-${i}`} onClick={() => setOpen(i === open ? -1 : i)}>
                   <span>{f.q}</span>
-                  <img src="/assets/chevron-down.svg" alt="" width="24" height="24" />
+                  <img src={asset('assets/chevron-down.svg')} alt="" width="24" height="24" />
                 </button>
               </h3>
               <div className="faq__a" id={`faq-a-${i}`} role="region" aria-labelledby={`faq-q-${i}`} style={{ height: i === 0 ? 'auto' : 0, opacity: i === 0 ? 1 : 0 }}>

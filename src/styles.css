@@ -1736,7 +1736,9 @@ html.menu-open .drawer-scrim {
   .footer {
     border-radius: 32px 32px 0 0;
   }
-  .footer__cols,
+  .footer__cols {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
